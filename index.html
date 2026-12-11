@@ -3,10 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0b0c12" />
-    <title>Frameflow — Creator Studio</title>
+    <meta name="theme-color" content="#f5f6fa" />
+    <meta name="description" content="Create caption-led videos and audio for social media. Record, design, and export privately in your browser." />
+    <title>Frameflow Studio — Free Social Video Creator</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23bb8cec'/%3E%3Cpath d='M9 21V12h3v9m4 0V8h3v13m4 0v-6h3v6' stroke='white' stroke-width='2'/%3E%3C/svg%3E" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=2" />
   </head>
   <body>
     <div class="app-shell">
@@ -19,12 +20,12 @@
         <nav class="main-nav" aria-label="Main navigation">
           <a class="nav-item active" href="#create"><span class="nav-icon">✳</span> Create <span class="nav-shortcut">⌘ 1</span></a>
           <a class="nav-item" href="#projects"><span class="nav-icon">▤</span> My projects</a>
-          <a class="nav-item" href="#inspiration"><span class="nav-icon">◈</span> Inspiration</a>
+          <a class="nav-item" href="#workflow"><span class="nav-icon">◈</span> How it works</a>
         </nav>
         <div class="sidebar-bottom">
           <div class="plan-card">
             <div class="plan-top"><span class="sparkle">✦</span><span>Free local studio</span><span class="demo-pill">OFFLINE</span></div>
-            <p>Your recordings and exports stay on this device. No account or subscription.</p>
+            <p>Free to use. Your recordings and exports stay on this device.</p>
             <span class="text-button">No AI provider required</span>
           </div>
           <button class="profile-button"><span class="avatar">S</span><span class="profile-copy"><strong>Samikhan</strong><small>Personal workspace</small></span><span class="more">···</span></button>
@@ -39,9 +40,9 @@
 
         <section class="intro">
           <div>
-            <div class="eyebrow"><span class="eyebrow-line"></span> YOUR CREATIVE STUDIO</div>
-            <h1>Make something<br /><span>worth watching.</span></h1>
-            <p class="intro-copy">Add captions, record your voice, and export a social-ready video for free.</p>
+            <div class="eyebrow"><span class="eyebrow-line"></span> YOUR CREATIVE WORKSPACE</div>
+            <h1>Bring your next idea<br /><span>to the screen.</span></h1>
+            <p class="intro-copy">Create caption-led videos for YouTube, TikTok, and Reels — free, right in your browser.</p>
           </div>
           <div class="intro-badge"><span class="badge-icon">✦</span><span><strong>One idea, every format</strong><small>Video · Audio · Social-ready</small></span></div>
         </section>
@@ -53,22 +54,22 @@
                 <button class="mode-tab selected" data-mode="video" role="tab" aria-selected="true"><span>▣</span> Video</button>
                 <button class="mode-tab" data-mode="audio" role="tab" aria-selected="false"><span>♫</span> Audio export</button>
               </div>
-              <span class="secure-note"><span>◈</span> Files stay on your device</span>
+              <span class="secure-note"><span>◈</span> Private by design</span>
             </div>
 
-            <label class="field-label" for="prompt">Your script / captions <span class="optional">These words appear on the video</span></label>
+            <label class="field-label" for="prompt">Your script <span class="optional">Each line becomes a timed caption</span></label>
             <div class="prompt-wrap">
-              <textarea id="prompt" maxlength="1200" placeholder="Write your short video script or captions here. Add a new line for each caption..."></textarea>
+              <textarea id="prompt" maxlength="1200" placeholder="Write your script here. Separate each caption with a new line..."></textarea>
               <div class="prompt-footer"><button class="prompt-tool" id="sample-script"><span>✦</span> Add sample</button><span id="char-count">0 / 1200</span></div>
             </div>
 
-            <div class="provider-heading"><label class="field-label">Add audio</label><span class="api-needed">Optional · local only</span></div>
+            <div class="provider-heading"><label class="field-label">Voice & audio</label><span class="api-needed">Optional</span></div>
             <div class="audio-controls">
               <button class="secondary-button" id="record-voice"><span>●</span> Record voice</button>
               <button class="secondary-button hidden" id="stop-voice"><span>■</span> Stop recording</button>
               <label class="upload-button" for="audio-file">♫ Choose audio file</label>
               <input class="hidden" id="audio-file" type="file" accept="audio/*" />
-              <span class="recording-status" id="recording-status">Record a voiceover or add music from your device.</span>
+              <span class="recording-status" id="recording-status">Record a voiceover or add audio from your device.</span>
             </div>
             <audio id="audio-preview" controls class="audio-preview hidden"></audio>
 
@@ -87,10 +88,15 @@
                 <label class="field-label" for="duration">Video length</label>
                 <div class="select-wrap"><span class="duration-icon">◷</span><select id="duration"><option value="10">10 seconds</option><option value="15">15 seconds</option><option value="30">30 seconds</option></select><span class="select-arrow">⌄</span></div>
               </div>
-              <p class="duration-hint">Captions are timed across your selected video length.</p>
+              <div class="option-block">
+                <label class="field-label" for="background-file">Background image</label>
+                <label class="select-wrap image-upload" for="background-file"><span class="duration-icon">▧</span><span id="background-name">Choose an image</span><span class="select-arrow">↗</span></label>
+                <input class="hidden" id="background-file" type="file" accept="image/*" />
+              </div>
             </div>
+            <p class="duration-hint">Captions are timed across your selected video length. Image stays on your device.</p>
 
-            <div class="generate-row"><span class="generation-note" id="export-status"><span>✦</span> Free export · no AI video generation</span><button class="generate-button" id="generate"><span>↓</span> Export video <span class="button-arrow">→</span></button></div>
+            <div class="generate-row"><span class="generation-note" id="export-status"><span>◈</span> Free · private · no account</span><button class="generate-button" id="generate"><span>↓</span> Export video <span class="button-arrow">→</span></button></div>
           </div>
 
           <aside class="preview-column">
@@ -99,7 +105,7 @@
               <div class="canvas-wrap"><canvas id="video-canvas" width="360" height="640" aria-label="Video preview"></canvas></div>
               <div class="preview-meta"><span class="preview-model-mark">✦</span><span class="preview-meta-copy"><strong id="preview-title">Your video preview</strong><small id="preview-subtitle">Write captions to preview your video</small></span></div>
             </div>
-            <div class="preview-footnote"><span>ⓘ</span> Exports as WebM in your browser. Upload to social apps after export.</div>
+            <div class="preview-footnote"><span>ⓘ</span> Preview updates as you write. Export in WebM format.</div>
             <div class="tip-card"><span class="tip-sparkle">✦</span><div><strong>No hidden cloud cost</strong><p>This studio does not upload your script, voice, or files. Video backgrounds are generated locally.</p></div></div>
           </aside>
         </section>
@@ -110,10 +116,17 @@
             <div class="empty-project"><span class="empty-icon">✳</span><span><strong>Your creations will appear here</strong><small>Start with a prompt to make your first project.</small></span></div>
           </div>
         </section>
-        <footer>Made for creators, everywhere <span>·</span> <a href="#create">Frameflow Studio</a></footer>
+        <section class="workflow-strip" id="workflow" aria-label="How it works">
+          <span class="workflow-step"><i>01</i><span><strong>Write your script</strong><small>One caption per line</small></span></span>
+          <span class="workflow-divider"></span>
+          <span class="workflow-step"><i>02</i><span><strong>Make it yours</strong><small>Choose a format and style</small></span></span>
+          <span class="workflow-divider"></span>
+          <span class="workflow-step"><i>03</i><span><strong>Export & share</strong><small>Download to your device</small></span></span>
+        </section>
+        <footer>Made for creators, everywhere <span>·</span> <a href="#create">Frameflow Studio</a> <span>·</span> Free, no subscription</footer>
       </main>
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="app.js"></script>
+    <script src="app.js?v=2"></script>
   </body>
 </html>

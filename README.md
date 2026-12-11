@@ -1,17 +1,20 @@
-# Frameflow — free local creator studio
+# Frameflow Studio
 
-Make simple caption-led social videos and audio exports in your browser. The studio needs no subscription, AI API key, account, or cloud upload. Scripts, mic recordings, and chosen audio remain on your device.
+A free, browser-based creator studio for making simple caption-led social videos and audio exports. No subscription, account, cloud upload, or AI provider is required.
 
-## Run on Windows
+## Create a video
 
-1. Install Python 3 if it is not already installed.
-2. Open Command Prompt in this folder.
-3. Run `python -m http.server 8000`.
-4. Open `http://localhost:8000` in Chrome or Edge and allow microphone access when asked.
-5. Add captions, optionally record a voiceover or choose an audio file, select a visual style and aspect ratio, then export.
+1. Write your script. Use a new line for each caption.
+2. Choose a social format, background style, and length. Optionally add an image from your device.
+3. Optionally record a voiceover or select a local audio file.
+4. Preview and export your video as WebM.
 
-The microphone requires `localhost` or an HTTPS site. Use the **Audio export** tab to export a recording or chosen audio file without a video. Exports are WebM files; availability of audio capture and WebM export depends on browser support.
+The **Audio export** tab exports a recording or selected audio file as WebM audio. Exports are downloaded directly to your device. Microphone recording needs a secure browser context (`localhost` or HTTPS) and permission to use the microphone. Chrome and Edge have the best support for local WebM export.
 
-## Limits
+## Run locally
 
-This is a local video maker, not a text-to-video AI. It creates animated gradient backgrounds with timed captions, records a voiceover from your microphone, and can package a local audio file into an export. It does not provide AI voice generation or Kling, Seedance, or Google Flow. Those services do not offer guaranteed free unlimited generation. For MP4 output, convert the exported WebM with a free tool such as HandBrake or FFmpeg.
+On Windows, open Command Prompt in this folder and run `python -m http.server 8000`. Open `http://localhost:8000` in Chrome or Edge.
+
+## What this studio does not do
+
+It does not generate AI video or AI voice and does not connect to Kling, Seedance, or Google Flow. Its video backgrounds use your selected local image or locally animated gradients. Provider services do not offer guaranteed free unlimited generation. WebM can be converted to MP4 with free software such as HandBrake or FFmpeg.

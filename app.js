@@ -13,6 +13,8 @@ let microphoneRecorder;
 let microphoneStream;
 let audioObjectUrl;
 let exportInProgress = false;
+let backgroundImage;
+let backgroundObjectUrl;
 
 const palettes = {
   sunset: ["#332c50", "#a95d76", "#f5b87e"],
@@ -56,12 +58,25 @@ function drawFrame(time = 0, progress = 0) {
   const width = canvas.width;
   const height = canvas.height;
   const colors = palettes[themeSelect.value] || palettes.sunset;
-  const gradient = context.createLinearGradient(0, 0, width * (0.8 + Math.sin(time / 5000) * 0.2), height);
-  gradient.addColorStop(0, colors[0]);
-  gradient.addColorStop(0.55, colors[1]);
-  gradient.addColorStop(1, colors[2]);
-  context.fillStyle = gradient;
-  context.fillRect(0, 0, width, height);
+  if (backgroundImage) {
+    const scale = Math.max(width / backgroundImage.naturalWidth, height / backgroundImage.naturalHeight);
+    const imageWidth = backgroundImage.naturalWidth * scale;
+    const imageHeight = backgroundImage.naturalHeight * scale;
+    const pan = Math.sin(time / 4000) * width * 0.015;
+    context.drawImage(backgroundImage, (width - imageWidth) / 2 + pan, (height - imageHeight) / 2, imageWidth, imageHeight);
+    const tint = context.createLinearGradient(0, 0, width * 0.7, height);
+    tint.addColorStop(0, `${colors[0]}88`);
+    tint.addColorStop(1, "#10111c52");
+    context.fillStyle = tint;
+    context.fillRect(0, 0, width, height);
+  } else {
+    const gradient = context.createLinearGradient(0, 0, width * (0.8 + Math.sin(time / 5000) * 0.2), height);
+    gradient.addColorStop(0, colors[0]);
+    gradient.addColorStop(0.55, colors[1]);
+    gradient.addColorStop(1, colors[2]);
+    context.fillStyle = gradient;
+    context.fillRect(0, 0, width, height);
+  }
 
   const drift = Math.sin(time / 1700) * width * 0.035;
   const glow = context.createRadialGradient(width * 0.73 + drift, height * 0.3, 0, width * 0.73 + drift, height * 0.3, width * 0.65);
@@ -102,11 +117,11 @@ function drawFrame(time = 0, progress = 0) {
   context.textAlign = "left";
   context.textBaseline = "top";
   context.fillStyle = "#ffffffd9";
-  context.font = `600 ${Math.round(width * 0.032)}px sans-serif`;
-  context.fillText("FRAMEFLOW  ·  MADE ON YOUR DEVICE", width * 0.07, height * 0.055);
+  context.font = `700 ${Math.round(width * 0.045)}px sans-serif`;
+  context.fillText("FRAMEFLOW STUDIO", width * 0.07, height * 0.055);
   context.fillStyle = "#ffffffa8";
-  context.font = `${Math.round(width * 0.027)}px sans-serif`;
-  context.fillText(`${Math.round(progress * 100)}%`, width * 0.07, height * 0.1);
+  context.font = `500 ${Math.round(width * 0.029)}px sans-serif`;
+  context.fillText(exportInProgress ? `EXPORTING · ${Math.round(progress * 100)}%` : `${document.querySelector("#aspect").value} · SOCIAL VIDEO PREVIEW`, width * 0.07, height * 0.105);
 }
 
 function updateCanvasSize() {
@@ -321,6 +336,21 @@ document.querySelector("#sample-script").addEventListener("click", () => {
 document.querySelector("#audio-file").addEventListener("change", (event) => {
   const [file] = event.target.files;
   if (file) setAudioSource(file, `Selected: ${file.name}`);
+});
+
+document.querySelector("#background-file").addEventListener("change", (event) => {
+  const [file] = event.target.files;
+  if (!file) return;
+  if (backgroundObjectUrl) URL.revokeObjectURL(backgroundObjectUrl);
+  backgroundObjectUrl = URL.createObjectURL(file);
+  const image = new Image();
+  image.addEventListener("load", () => {
+    backgroundImage = image;
+    document.querySelector("#background-name").textContent = file.name;
+    drawFrame();
+  }, { once: true });
+  image.addEventListener("error", () => showToast("Could not open that image. Try a JPG, PNG, or WebP file."), { once: true });
+  image.src = backgroundObjectUrl;
 });
 
 document.querySelector("#record-voice").addEventListener("click", async () => {
